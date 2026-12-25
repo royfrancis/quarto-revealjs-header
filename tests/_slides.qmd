@@ -1,0 +1,11 @@
+## A long slide title that runs across the whole slide and continues on a second line
+
+The title starts below the logos.
+
+## Title with a [link](https://quarto.org)
+
+The link in the title can be clicked.
+
+## Dark slide {background-color="#0b1c26"}
+
+The header is transparent, so the background is visible behind the logos.

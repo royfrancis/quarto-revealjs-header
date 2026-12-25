@@ -1,12 +1,17 @@
 ---
-subtitle: Logo on left with no URL
+title: Left logo
+subtitle: Logo on the left without a link
 format:
   revealjs:
     header-logo-left: ../reveal.svg
 ---
 
-```
+## Settings
+
+```yaml
 format:
   revealjs:
     header-logo-left: ../reveal.svg
 ```
+
+{{< include ../_slides.qmd >}}

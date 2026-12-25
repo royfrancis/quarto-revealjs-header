@@ -1,0 +1,15 @@
+---
+title: No logos
+subtitle: The extension is active, but no logos are set
+format: revealjs
+---
+
+## Settings
+
+```yaml
+format: revealjs
+```
+
+## Slide
+
+There is no header and no extra space above the title.

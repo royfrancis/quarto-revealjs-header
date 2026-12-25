@@ -1,17 +1,21 @@
 ---
-title: Three logos in RevealJS
-subtitle: With default logo in RevealJS
+title: Three logos
+subtitle: Header logos and the default RevealJS logo
 format:
   revealjs:
     header-logo-left: ../quarto.png
     header-logo-right: ../reveal.svg
-    logo: ../quarto.png
+    logo: /tests/quarto.png
 ---
 
-```
+## Settings
+
+```yaml
 format:
   revealjs:
     header-logo-left: ../quarto.png
     header-logo-right: ../reveal.svg
-    logo: ../quarto.png
+    logo: /tests/quarto.png
 ```
+
+{{< include ../_slides.qmd >}}

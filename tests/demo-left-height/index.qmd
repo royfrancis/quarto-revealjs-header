@@ -1,5 +1,6 @@
 ---
-subtitle: Left logo with custom height and URL
+title: Left logo with height
+subtitle: Logo on the left with a link and a custom height
 format:
   revealjs:
     header-logo-left: ../quarto.png
@@ -7,10 +8,14 @@ format:
     header-logo-left-height: 2em
 ---
 
-```
+## Settings
+
+```yaml
 format:
   revealjs:
     header-logo-left: ../quarto.png
     header-logo-left-url: https://quarto.org
     header-logo-left-height: 2em
 ```
+
+{{< include ../_slides.qmd >}}

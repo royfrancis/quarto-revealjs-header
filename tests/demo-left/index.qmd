@@ -1,14 +1,19 @@
 ---
-subtitle: Logo on left with URL
+title: Left logo with link
+subtitle: Logo on the left with a link
 format:
   revealjs:
     header-logo-left: ../reveal.svg
     header-logo-left-url: https://revealjs.com
 ---
 
-```
+## Settings
+
+```yaml
 format:
   revealjs:
     header-logo-left: ../reveal.svg
     header-logo-left-url: https://revealjs.com
 ```
+
+{{< include ../_slides.qmd >}}

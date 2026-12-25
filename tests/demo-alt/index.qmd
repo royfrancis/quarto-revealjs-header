@@ -1,0 +1,25 @@
+---
+title: Alt text
+subtitle: Alt text for both logos
+format:
+  revealjs:
+    header-logo-left: ../quarto.png
+    header-logo-left-alt: Quarto
+    header-logo-right: ../reveal.svg
+    header-logo-right-url: https://revealjs.com
+    header-logo-right-alt: RevealJS
+---
+
+## Settings
+
+```yaml
+format:
+  revealjs:
+    header-logo-left: ../quarto.png
+    header-logo-left-alt: Quarto
+    header-logo-right: ../reveal.svg
+    header-logo-right-url: https://revealjs.com
+    header-logo-right-alt: RevealJS
+```
+
+{{< include ../_slides.qmd >}}

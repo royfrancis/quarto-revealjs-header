@@ -1,6 +1,6 @@
 ---
-title: Relative link logos
-subtitle: Both logos with relative .qmd link targets
+title: Relative links
+subtitle: Both logos with links to the home page
 format:
   revealjs:
     header-logo-left: ../quarto.png
@@ -9,7 +9,9 @@ format:
     header-logo-right-url: ../../index.qmd
 ---
 
-```
+## Settings
+
+```yaml
 format:
   revealjs:
     header-logo-left: ../quarto.png
@@ -17,3 +19,5 @@ format:
     header-logo-right: ../reveal.svg
     header-logo-right-url: ../../index.qmd
 ```
+
+{{< include ../_slides.qmd >}}

@@ -1,20 +1,29 @@
 ---
-title: revealjs-header
-subtitle: Add logos to revealjs
-date: last-modified
-date-format: DD-MMM-YYYY
+title: quarto-revealjs-header
+subtitle: Add header logos to Quarto presentations
 format:
   revealjs:
     header-logo-left: ../quarto.png
-    header-logo-left-url: https://royfrancis.com/quarto-revealjs-header
+    header-logo-left-url: https://royfrancis.github.io/quarto-revealjs-header/
+    header-logo-left-alt: Quarto
     header-logo-right: ../reveal.svg
     header-logo-right-url: https://revealjs.com
+    header-logo-right-alt: RevealJS
 ---
+
+## Features
+
+- Logo at the top left, top right or both, on every slide
+- Optional link on each logo, to a URL or another page of the project
+- Adjustable height for each logo
+- Alt text for each logo
+- Logos that scale with the slides on large and small screens
+- Works together with the default RevealJS logo at the bottom
 
 ## Install
 
-- Requires Quarto >=1.2.0
-- Install extension to root of the project
+- Requires Quarto >= 1.2.0
+- In the root of the Quarto project, run in the terminal:
 
 ```bash
 quarto add royfrancis/quarto-revealjs-header
@@ -22,46 +31,46 @@ quarto add royfrancis/quarto-revealjs-header
 
 ## Usage
 
-- Add to filters in yaml metadata
+Add the filter and the logos to the YAML metadata of the presentation:
 
 ```yaml
 filters:
   - revealjs-header
+format:
+  revealjs:
+    header-logo-left: quarto.png
+    header-logo-left-url: https://quarto.org
+    header-logo-right: reveal.svg
 ```
 
-## Usage
+## Options
 
-- Add parameters to `format: revealjs`.
+::: {style="font-size:1.6rem;"}
 
-::: {style="font-size:2rem;"}
-
-|Parameter|Description|
+| Option | Description |
 |---|---|
-|`header-logo-left`|Add a logo to top left|
-|`header-logo-right`|Add a logo to top right|
-|`header-logo-left-height`|Height of left logo in css units|
-|`header-logo-right-height`|Height of right logo in css units|
-|`header-logo-left-url`|Add a clickable link to the left logo|
-|`header-logo-right-url`|Add a clickable link to the right logo|
+| `header-logo-left`, `header-logo-right` | Path or URL of the logo |
+| `header-logo-left-url`, `header-logo-right-url` | Link for the logo |
+| `header-logo-left-height`, `header-logo-right-height` | Height of the logo |
+| `header-logo-left-alt`, `header-logo-right-alt` | Alt text of the logo |
 
 :::
 
-## Example
-
-- Example with all options
+## Example with all options
 
 ```yaml
+filters:
+  - revealjs-header
 format:
   revealjs:
     header-logo-left: quarto.png
     header-logo-left-url: https://quarto.org
     header-logo-left-height: 2em
+    header-logo-left-alt: Quarto
     header-logo-right: reveal.svg
-    header-logo-right-url: https://revealjs.com
+    header-logo-right-url: ../index.qmd
     header-logo-right-height: 50px
+    header-logo-right-alt: RevealJS
 ```
 
-## Acknowledgements
-
-- [Quarto](https://quarto.org)
-- [shafayetShafee/reveal-header](https://github.com/shafayetShafee/reveal-header)
+{{< include ../_slides.qmd >}}
