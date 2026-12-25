@@ -1,50 +1,90 @@
-# revealjs-header ![build](https://github.com/royfrancis/quarto-revealjs-header/workflows/deploy/badge.svg)
+# quarto-revealjs-header [![deploy](https://github.com/royfrancis/quarto-revealjs-header/actions/workflows/main.yml/badge.svg)](https://github.com/royfrancis/quarto-revealjs-header/actions/workflows/main.yml)
 
-A quarto extension to add header logos to revealjs presentation
+A Quarto extension to add header logos to RevealJS presentations
 
 ![](preview.webp)
 
-- Add one or two logos on the top
-- Add a URL as a clickable link
-- Adjust height of logos
+## Features
+
+- Logo at the top left, top right or both, on every slide
+- Optional link on each logo, to a URL or another page of the project
+- Adjustable height for each logo
+- Alt text for each logo
+- Logos that scale with the slides on large and small screens
+- Works together with the default RevealJS logo at the bottom
 
 ## Install
 
-- Requires Quarto >=1.2.0
-- Install extension to the root of the project 
-- Run in the terminal
+- Requires Quarto >= 1.2.0
+- In the root of the Quarto project, run in the terminal:
 
-```
+```bash
 quarto add royfrancis/quarto-revealjs-header
 ```
 
+This installs the extension in the `_extensions` folder.
+
 ## Usage
 
-- Add to filters in yaml metadata
+Add the filter and the logos to the YAML metadata of the presentation:
 
 ```yaml
 filters:
   - revealjs-header
+format:
+  revealjs:
+    header-logo-left: quarto.png
+    header-logo-left-url: https://quarto.org
+    header-logo-right: reveal.svg
 ```
 
-- Add parameters to `format: revealjs`.
+For more examples, see the [documentation](https://royfrancis.github.io/quarto-revealjs-header/usage.html) and the [demo presentation](https://royfrancis.github.io/quarto-revealjs-header/tests/demo/).
 
-|Parameter|Description|
-|---|---|
-|`header-logo-left`|Add a logo to top left|
-|`header-logo-right`|Add a logo to top right|
-|`header-logo-left-height`|Height of left logo in css units at normal window size. Logos scale up/down together with the slide content, so the on-screen size grows on large screens and shrinks on small ones.|
-|`header-logo-right-height`|Height of right logo in css units at normal window size. Logos scale up/down together with the slide content, so the on-screen size grows on large screens and shrinks on small ones.|
-|`header-logo-left-url`|Add a clickable link to the left logo. Accepts an absolute URL or a path relative to the `.qmd` file (e.g. `../index.qmd` renders as a link to `../index.html`)|
-|`header-logo-right-url`|Add a clickable link to the right logo. Accepts an absolute URL or a path relative to the `.qmd` file (e.g. `../index.qmd` renders as a link to `../index.html`)|
+## Options
 
-For more information, click [here](https://royfrancis.github.io/quarto-revealjs-header).
+Options are set under `format: revealjs`.
+
+| Option | Default | Description |
+|---|---|---|
+| `header-logo-left` | none | Path or URL of the left logo |
+| `header-logo-right` | none | Path or URL of the right logo |
+| `header-logo-left-url` | none | Link for the left logo. A URL, or a path relative to the `.qmd` file, such as `../index.qmd` |
+| `header-logo-right-url` | none | Link for the right logo. A URL, or a path relative to the `.qmd` file, such as `../index.qmd` |
+| `header-logo-left-height` | `2.2rem` | Height of the left logo as a CSS length |
+| `header-logo-right-height` | `2.2rem` | Height of the right logo as a CSS length |
+| `header-logo-left-alt` | `Logo` | Alt text of the left logo |
+| `header-logo-right-alt` | `Logo` | Alt text of the right logo |
+
+The height applies at the normal size of the slides. The logos grow on large screens and shrink on small ones, together with the slide content.
+
+Example with all options:
+
+```yaml
+filters:
+  - revealjs-header
+format:
+  revealjs:
+    header-logo-left: quarto.png
+    header-logo-left-url: https://quarto.org
+    header-logo-left-height: 2em
+    header-logo-left-alt: Quarto
+    header-logo-right: reveal.svg
+    header-logo-right-url: ../index.qmd
+    header-logo-right-height: 50px
+    header-logo-right-alt: RevealJS
+```
+
+## Limitations
+
+- Only RevealJS is supported. Other formats are left unchanged.
+- The logos are the same on all slides.
+- Logos much taller than the default can cover the slide titles.
 
 ## Acknowledgements
 
-- [Quarto](https://quarto.org)
-- [shafayetShafee/reveal-header](https://github.com/shafayetShafee/reveal-header)
+- [shafayetShafee/reveal-header](https://github.com/shafayetShafee/reveal-header), which this extension is based on
+- [Quarto](https://quarto.org/) for the publishing framework
 
 ---
 
-2026 • Roy Francis
+2027 • Roy Francis
