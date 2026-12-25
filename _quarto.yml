@@ -1,41 +1,68 @@
-project: 
+project:
   type: website
   output-dir: docs
 
 website:
-  title: "revealjs-header"
+  title: quarto-revealjs-header
   site-url: "https://royfrancis.github.io/quarto-revealjs-header/"
-  description: "A quarto extension to add logos to revealjs presentation"
+  description: "A Quarto extension to add header logos to RevealJS presentations"
   navbar:
-    left:
-      - text: "Home"
-        href: "index.html"
-        aria-label: "Home"
-      - text: "Versions"
-        href: "changelog.html"
-        aria-label: "Change log"
     right:
+      - href: index.qmd
+        text: Home
+        aria-label: Home
+      - href: usage.qmd
+        text: Usage
+        aria-label: Usage
+      - text: Demos
+        aria-label: Demos
+        menu:
+          - href: tests/demo/index.qmd
+            text: "Presentation"
+            aria-label: "Presentation"
+          - href: tests/demo-no-url/index.qmd
+            text: "Two logos"
+            aria-label: "Two logos"
+          - href: tests/demo-left/index.qmd
+            text: "Left logo with link"
+            aria-label: "Left logo with link"
+          - href: tests/demo-left-no-url/index.qmd
+            text: "Left logo"
+            aria-label: "Left logo"
+          - href: tests/demo-right/index.qmd
+            text: "Right logo with link"
+            aria-label: "Right logo with link"
+          - href: tests/demo-right-no-url/index.qmd
+            text: "Right logo"
+            aria-label: "Right logo"
+          - href: tests/demo-height/index.qmd
+            text: "Two logos with height"
+            aria-label: "Two logos with height"
+          - href: tests/demo-left-height/index.qmd
+            text: "Left logo with height"
+            aria-label: "Left logo with height"
+          - href: tests/demo-relative-link/index.qmd
+            text: "Relative links"
+            aria-label: "Relative links"
+          - href: tests/demo-default/index.qmd
+            text: "Three logos"
+            aria-label: "Three logos"
+          - href: tests/demo-alt/index.qmd
+            text: "Alt text"
+            aria-label: "Alt text"
+          - href: tests/demo-none/index.qmd
+            text: "No logos"
+            aria-label: "No logos"
+      - href: changelog.md
+        text: Versions
+        aria-label: Versions
       - icon: github
-        aria-label: "GitHub"
+        aria-label: GitHub
         href: https://github.com/royfrancis/quarto-revealjs-header
   page-footer:
     border: false
-    left: "{{< meta current_year >}} • Roy Francis"
-    right: "Published with [Quarto](https://quarto.org/) v{{< meta quarto_version >}}"
-
-format:
-  html:
-    theme: pulse
-    title-block-banner: true
-    title: revealjs-header
-    subtitle: Add logos to revealjs presentation
-    description: A quarto extension to add logos to revealjs presentation
-    author: Roy Francis
-  revealjs:
-    title: revealjs-header
-    subtitle: Add logos to revealjs presentation
-    description: A quarto extension to add logos to revealjs presentation
+    left: "{{< current_year >}} Roy Francis • [MIT License](https://choosealicense.com/licenses/mit/)"
+    right: "Published with [Quarto](https://quarto.org/) {{< version >}}"
 
 filters:
   - revealjs-header
-  - custom.lua

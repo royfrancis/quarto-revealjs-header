@@ -1,73 +1,42 @@
 ---
-title: revealjs-header
-author: Roy Francis
-date: last-modified
-date-format: DD-MMM-YYYY
-format: html
+title: quarto-revealjs-header
+subtitle: Add header logos to Quarto presentations
 ---
 
-## Demo
+[![](preview.webp){fig-alt="Slide with a Quarto logo at the top left and a RevealJS logo at the top right"}](tests/demo/index.qmd)
 
-![](preview.webp)
+## Features
 
-[Demo presentation](tests/demo/index.html)
+- Logo at the top left, top right or both, on every slide
+- Optional link on each logo, to a URL or another page of the project
+- Adjustable height for each logo
+- Alt text for each logo
+- Logos that scale with the slides on large and small screens
+- Works together with the default RevealJS logo at the bottom
 
 ## Install
 
-Install extension to root of the project. Requires Quarto >=1.2.0.
+- Requires Quarto >= 1.2.0
+- In the root of the Quarto project, run in the terminal:
 
 ```bash
 quarto add royfrancis/quarto-revealjs-header
 ```
 
+This installs the extension in the `_extensions` folder.
+
 ## Usage
 
-Add to filters in yaml metadata
+Add the filter and the logos to the YAML metadata of the presentation:
 
 ```yaml
 filters:
   - revealjs-header
-```
-
-Add parameters to `format: revealjs`.
-
-|Parameter|Description|
-|---|---|
-|`header-logo-left`|Add a logo to top left|
-|`header-logo-right`|Add a logo to top right|
-|`header-logo-left-height`|Height of left logo in css units|
-|`header-logo-right-height`|Height of right logo in css units|
-|`header-logo-left-url`|Add a path/url to the left logo|
-|`header-logo-right-url`|Add a path/url to the right logo|
-
-## Example
-
-Example with all options
-
-```yaml
 format:
   revealjs:
     header-logo-left: quarto.png
     header-logo-left-url: https://quarto.org
-    header-logo-left-height: 2em
     header-logo-right: reveal.svg
-    header-logo-right-url: ../index.qmd
-    header-logo-right-height: 50px
 ```
 
-## All demos
-
-- [Demo with both logos and no url](tests/demo-no-url/index.html)
-- [Demo with left logo and url](tests/demo-left/index.html)
-- [Demo with left logo and no url](tests/demo-left-no-url/index.html)
-- [Demo with right logo and url](tests/demo-right/index.html)
-- [Demo with right logo and no url](tests/demo-right-no-url/index.html)
-- [Demo with both logos and custom height](tests/demo-height/index.html)
-- [Demo with left logo and custom height](tests/demo-left-height/index.html)
-- [Demo with three logos](tests/demo-default/index.html)
-- [Demo with both logos and relative links](tests/demo-relative-link/index.html)
-
-## Acknowledgements
-
-- [Quarto](https://quarto.org)
-- [shafayetShafee/reveal-header](https://github.com/shafayetShafee/reveal-header)
+See [Usage](usage.qmd) for all options and examples, or open the [demo presentation](tests/demo/index.qmd).
