@@ -6,6 +6,12 @@
   width: 100%;
   position: fixed;
   z-index: 5;
+  /* Only the logos take clicks, so that the header never blocks the slide */
+  pointer-events: none;
+}
+
+.reveal .reveal-header a {
+  pointer-events: auto;
 }
 
 .reveal .reveal-header p {

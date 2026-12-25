@@ -35,8 +35,9 @@ end
 --- Create a logo image inline.
 --- @param path string Image path.
 --- @param height string|nil CSS height (for example "50px" or "2em").
+--- @param alt string|nil Alt text.
 --- @return Inline
-local function make_image(path, height)
+local function make_image(path, height, alt)
   local image_attr = pandoc.Attr("", {}, {})
 
   if height ~= nil then
@@ -45,7 +46,7 @@ local function make_image(path, height)
     })
   end
 
-  return pandoc.Image("", path, "", image_attr)
+  return pandoc.Image(alt or "Logo", path, "", image_attr)
 end
 
 --- Wrap an inline in a link when URL exists.
@@ -64,15 +65,16 @@ end
 --- @param path string|nil Logo image path.
 --- @param url string|nil Optional link for the logo.
 --- @param height string|nil Optional CSS height.
+--- @param alt string|nil Optional alt text.
 --- @param class_name string CSS class to apply to the container.
 --- @return Block
-local function make_logo_div(path, url, height, class_name)
+local function make_logo_div(path, url, height, alt, class_name)
   if path == nil then
     -- Keep an empty placeholder so the two-column layout remains stable.
     return pandoc.Div({}, { class = class_name })
   end
 
-  local image = make_image(path, height)
+  local image = make_image(path, height, alt)
   local content = with_optional_link(image, url)
   return pandoc.Div({ pandoc.Plain({ content }) }, { class = class_name })
 end
@@ -85,14 +87,12 @@ local function read_options(meta)
     left_path = to_non_empty_string(meta["header-logo-left"]),
     left_url = to_non_empty_string(meta["header-logo-left-url"]),
     left_height = to_non_empty_string(meta["header-logo-left-height"]),
+    left_alt = to_non_empty_string(meta["header-logo-left-alt"]),
     right_path = to_non_empty_string(meta["header-logo-right"]),
     right_url = to_non_empty_string(meta["header-logo-right-url"]),
-    right_height = to_non_empty_string(meta["header-logo-right-height"])
+    right_height = to_non_empty_string(meta["header-logo-right-height"]),
+    right_alt = to_non_empty_string(meta["header-logo-right-alt"])
   }
-end
-
-if quarto.doc.is_format("revealjs") then
-  ensure_html_dependencies()
 end
 
 --- Pandoc document filter entrypoint.
@@ -104,16 +104,24 @@ function Pandoc(doc)
   end
 
   local options = read_options(doc.meta)
+  if options.left_path == nil and options.right_path == nil then
+    return doc
+  end
+
+  ensure_html_dependencies()
+
   local left_logo = make_logo_div(
     options.left_path,
     options.left_url,
     options.left_height,
+    options.left_alt,
     "header-logo-left"
   )
   local right_logo = make_logo_div(
     options.right_path,
     options.right_url,
     options.right_height,
+    options.right_alt,
     "header-logo-right"
   )
 

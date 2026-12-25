@@ -21,11 +21,15 @@ Set these in `format: revealjs:`.
 | `header-logo-right-url` | string | Optional clickable URL for right logo. Absolute URL or path relative to the `.qmd` file (a relative `.qmd` target, e.g. `../index.qmd`, resolves to `.html` in the rendered link). |
 | `header-logo-left-height` | string | Optional CSS height for left logo (for example `2em`, `50px`) at normal window size. See scaling note below. |
 | `header-logo-right-height` | string | Optional CSS height for right logo (for example `2em`, `50px`) at normal window size. See scaling note below. |
+| `header-logo-left-alt` | string | Optional alt text for left logo. Defaults to `Logo`. |
+| `header-logo-right-alt` | string | Optional alt text for right logo. Defaults to `Logo`. |
 
 ## Design notes
 
 - The Lua filter sanitizes metadata values and ignores empty strings.
-- Empty left/right containers are still rendered to keep a stable two-column layout.
+- Without any logo, nothing is added to the presentation.
+- With one logo, the empty container on the other side is still rendered to keep a stable two-column layout.
+- The header ignores clicks except on linked logos, so that it never blocks the slide.
 - The JavaScript mount is idempotent and guarded so it does not duplicate headers.
 - Lazy reveal image attributes (`data-src`) are normalized to `src` for header images.
 - Logos scale with reveal.js's own zoom factor (`Reveal.getScale()`), published by the
