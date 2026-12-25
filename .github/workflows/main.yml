@@ -18,22 +18,14 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repo
-        uses: actions/checkout@v6
-      - name: Setup quarto
-        uses: quarto-dev/quarto-actions/setup@v2
+      - uses: actions/checkout@v7
+      - uses: quarto-dev/quarto-actions/setup@v2
         with:
-          version: 1.10.18
-          tinytex: true
-      - run: quarto --version
+          version: 1.11.10
       - run: quarto add --no-prompt royfrancis/quarto-revealjs-header
+      - run: quarto add --no-prompt royfrancis/quarto-brand-kelp
       - run: quarto render
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
-          path: 'docs'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+          path: docs
+      - uses: actions/deploy-pages@v5

@@ -1,3 +1,16 @@
 /.quarto/
 **/*.quarto_ipynb
-docs
+/docs/
+*_files/
+/*.html
+/*.pdf
+/*.docx
+.DS_Store
+.luarc.json
+.claude/
+to-do.txt
+todo.txt
+prompt.txt
+/_extensions/kelp/
+/_extensions/royfrancis/
+AGENTS.md
