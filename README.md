@@ -8,10 +8,14 @@ A Quarto extension to add header logos to RevealJS presentations
 
 - Logo at the top left, top right or both, on every slide
 - Optional link on each logo, to a URL or another page of the project
-- Adjustable height for each logo
+- Adjustable height and padding for each logo
 - Alt text for each logo
+- Optional second image for each logo on slides with a dark background
+- Logos can be hidden on chosen slides
+- Logos of any size, without moving the slide content
 - Logos that scale with the slides on large and small screens
 - Works together with the default RevealJS logo at the bottom
+- Works in PDF export
 
 ## Install
 
@@ -33,29 +37,33 @@ filters:
   - revealjs-header
 format:
   revealjs:
-    header-logo-left: quarto.png
-    header-logo-left-url: https://quarto.org
-    header-logo-right: reveal.svg
+    logo-left:
+      path: quarto.png
+      url: https://quarto.org
+    logo-right:
+      path: reveal.svg
 ```
 
 For more examples, see the [documentation](https://royfrancis.github.io/quarto-revealjs-header/usage.html) and the [demo presentation](https://royfrancis.github.io/quarto-revealjs-header/tests/demo/).
 
 ## Options
 
-Options are set under `format: revealjs`.
+Options are set under `logo-left` and `logo-right` in `format: revealjs`. A logo is shown only if `path` is set. To set only the path, use the short form `logo-left: quarto.png`.
 
 | Option | Default | Description |
 |---|---|---|
-| `header-logo-left` | none | Path or URL of the left logo |
-| `header-logo-right` | none | Path or URL of the right logo |
-| `header-logo-left-url` | none | Link for the left logo. A URL, or a path relative to the `.qmd` file, such as `../index.qmd` |
-| `header-logo-right-url` | none | Link for the right logo. A URL, or a path relative to the `.qmd` file, such as `../index.qmd` |
-| `header-logo-left-height` | `2.2rem` | Height of the left logo as a CSS length |
-| `header-logo-right-height` | `2.2rem` | Height of the right logo as a CSS length |
-| `header-logo-left-alt` | `Logo` | Alt text of the left logo |
-| `header-logo-right-alt` | `Logo` | Alt text of the right logo |
+| `path` | none | Path or URL of the logo |
+| `path-dark` | none | Path or URL of the image to show instead on slides with a dark background |
+| `alt` | `Logo` | Alt text of the logo |
+| `height` | `2.2rem` | Height of the logo |
+| `url` | none | Link for the logo. A URL, or a path relative to the `.qmd` file, such as `../index.qmd` |
+| `padding-top` | `5px` | Space above the logo. The default is `0` on screens up to 600px wide |
+| `padding-left` | `1vw` | Space to the left of the logo. Only for `logo-left` |
+| `padding-right` | `1vw` | Space to the right of the logo. Only for `logo-right` |
 
-The height applies at the normal size of the slides. The logos grow on large screens and shrink on small ones, together with the slide content.
+Height and padding are CSS lengths, such as `30px` or `2em`. Numbers without a unit are read as pixels.
+
+The height applies at the normal size of the slides. The logos grow on large screens and shrink on small ones, together with the slide content. The padding does not scale with the slides.
 
 Example with all options:
 
@@ -64,21 +72,46 @@ filters:
   - revealjs-header
 format:
   revealjs:
-    header-logo-left: quarto.png
-    header-logo-left-url: https://quarto.org
-    header-logo-left-height: 2em
-    header-logo-left-alt: Quarto
-    header-logo-right: reveal.svg
-    header-logo-right-url: ../index.qmd
-    header-logo-right-height: 50px
-    header-logo-right-alt: RevealJS
+    logo-left:
+      path: quarto.png
+      path-dark: quarto-dark.png
+      alt: Quarto
+      height: 2em
+      url: https://quarto.org
+      padding-top: 5px
+      padding-left: 6px
+    logo-right:
+      path: reveal.svg
+      path-dark: reveal-dark.svg
+      alt: RevealJS
+      height: 50
+      url: ../index.qmd
+      padding-top: 5px
+      padding-right: 6px
+```
+
+## Hide logos
+
+Add `header-logos=false` to a slide to hide both logos on it:
+
+```markdown
+## Slide without logos {header-logos=false}
+```
+
+For the title slide, use `title-slide-attributes` in the YAML metadata:
+
+```yaml
+format:
+  revealjs:
+    title-slide-attributes:
+      data-header-logos: "false"
 ```
 
 ## Limitations
 
 - Only RevealJS is supported. Other formats are left unchanged.
-- The logos are the same on all slides.
-- Logos much taller than the default can cover the slide titles.
+- The image for dark backgrounds follows the background color of the slide, not background images or dark themes.
+- Large logos can cover the slide content.
 
 ## Acknowledgements
 

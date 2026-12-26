@@ -11,82 +11,160 @@ filters:
   - revealjs-header
 format:
   revealjs:
-    header-logo-left: quarto.png
-    header-logo-left-url: https://quarto.org
-    header-logo-right: reveal.svg
+    logo-left:
+      path: quarto.png
+      url: https://quarto.org
+    logo-right:
+      path: reveal.svg
+```
+
+To use the defaults, set only the path:
+
+```yaml
+format:
+  revealjs:
+    logo-left: quarto.png
 ```
 
 Set only one of the logos to leave the other side empty. The logos are shown on all slides, including the title slide.
 
-The header is transparent, so choose logos that are visible on all slides, also those with a dark background.
+The header is transparent, so choose logos that are visible on all slides. For slides with a dark background, a second image can be set (see [Dark slides](#dark-slides)).
 
-## Links
+## Dark slides
 
-Set `header-logo-left-url` or `header-logo-right-url` to make a logo clickable. The link can be a URL, or a path relative to the `.qmd` file. A path to a `.qmd` file becomes a link to the built page.
+Set `path-dark` to show another image on slides with a dark background. The other options of the logo apply to both images. Without `path-dark`, the same image is shown on all slides.
 
 ```yaml
 format:
   revealjs:
-    header-logo-left: quarto.png
-    header-logo-left-url: ../index.qmd
+    logo-right:
+      path: reveal.svg
+      path-dark: reveal-dark.svg
+```
+
+The image is chosen from the background color of the slide:
+
+```markdown
+## Dark slide {background-color="#0b1c26"}
+```
+
+Slides with only a background image show `path`. If the background image is dark, set a dark `background-color` as well. With a dark theme, slides without their own background color also show `path`, so set `path` to an image that suits the theme.
+
+## Hide logos
+
+Add `header-logos=false` to a slide to hide both logos on it:
+
+```markdown
+## Slide without logos {header-logos=false}
+```
+
+For the title slide, use `title-slide-attributes` in the YAML metadata:
+
+```yaml
+format:
+  revealjs:
+    title-slide-attributes:
+      data-header-logos: "false"
+```
+
+## Links
+
+Set `url` to make a logo clickable. The link can be a URL, or a path relative to the `.qmd` file. A path to a `.qmd` file becomes a link to the built page.
+
+```yaml
+format:
+  revealjs:
+    logo-left:
+      path: quarto.png
+      url: ../index.qmd
 ```
 
 ## Height
 
-Set the height with any CSS length. The default is `2.2rem`.
+Set `height` to any CSS length. A number without a unit is read as pixels. The default is `2.2rem`.
 
 ```yaml
 format:
   revealjs:
-    header-logo-left: quarto.png
-    header-logo-left-height: 2em
-    header-logo-right: reveal.svg
-    header-logo-right-height: 50px
+    logo-left:
+      path: quarto.png
+      height: 2em
+    logo-right:
+      path: reveal.svg
+      height: 50px
 ```
 
 The height applies at the normal size of the slides. The logos grow on large screens and shrink on small ones, together with the slide content.
 
-The space above the slide titles stays the same, so logos much taller than the default can cover the titles.
+The height does not affect the slide content. Large logos grow from the top corners into the slide and are shown above the content, so they can cover it. A large logo with a link also takes the clicks on the content below it.
 
-## Alt text
+## Padding
 
-Set the alt text to the name of the organization or product. It is read by screen readers. The default is `Logo`.
+Set `padding-top` to change the space above a logo. Set `padding-left` on the left logo or `padding-right` on the right logo to change the space to the edge of the window. The values are CSS lengths, and numbers without a unit are read as pixels.
 
 ```yaml
 format:
   revealjs:
-    header-logo-left: quarto.png
-    header-logo-left-alt: Quarto
+    logo-left:
+      path: quarto.png
+      padding-top: 5px
+      padding-left: 6px
+    logo-right:
+      path: reveal.svg
+      padding-top: 5px
+      padding-right: 6px
+```
+
+The padding is added to the height of the logo. Unlike the height, it does not change with the size of the slides.
+
+## Alt text
+
+Set `alt` to the name of the organization or product. It is read by screen readers. The default is `Logo`.
+
+```yaml
+format:
+  revealjs:
+    logo-left:
+      path: quarto.png
+      alt: Quarto
 ```
 
 ## Default RevealJS logo
 
-The logo that is built into RevealJS can be used at the same time. It is shown at the bottom right.
+The logo that is built into RevealJS can be used at the same time. It is shown at the bottom right. If slide numbers are used, Quarto then shows them at the top right, and they are placed to the left of the right logo.
 
 ```yaml
 format:
   revealjs:
-    header-logo-left: quarto.png
-    header-logo-right: reveal.svg
+    logo-left:
+      path: quarto.png
+    logo-right:
+      path: reveal.svg
     logo: /images/logo.png
 ```
 
 If the presentation is in a subfolder of a Quarto website, start the path of `logo` with `/`, so that it is read from the root of the project.
 
+## PDF export
+
+The logos are included when the presentation is [exported to PDF](https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf). Hidden logos and images for dark slides work in the same way as on screen. For a slide that continues on several pages, the logos are only on the first page.
+
 ## All options
 
-Options are set under `format: revealjs`.
+Options are set under `logo-left` and `logo-right` in `format: revealjs`. A logo is shown only if `path` is set. To set only the path, use the short form `logo-left: quarto.png`.
 
 | Option | Default | Description |
 |---|---|---|
-| `header-logo-left` | none | Path or URL of the left logo |
-| `header-logo-right` | none | Path or URL of the right logo |
-| `header-logo-left-url` | none | Link for the left logo. A URL, or a path relative to the `.qmd` file, such as `../index.qmd` |
-| `header-logo-right-url` | none | Link for the right logo. A URL, or a path relative to the `.qmd` file, such as `../index.qmd` |
-| `header-logo-left-height` | `2.2rem` | Height of the left logo as a CSS length |
-| `header-logo-right-height` | `2.2rem` | Height of the right logo as a CSS length |
-| `header-logo-left-alt` | `Logo` | Alt text of the left logo |
-| `header-logo-right-alt` | `Logo` | Alt text of the right logo |
+| `path` | none | Path or URL of the logo |
+| `path-dark` | none | Path or URL of the image to show instead on slides with a dark background |
+| `alt` | `Logo` | Alt text of the logo |
+| `height` | `2.2rem` | Height of the logo |
+| `url` | none | Link for the logo. A URL, or a path relative to the `.qmd` file, such as `../index.qmd` |
+| `padding-top` | `5px` | Space above the logo. The default is `0` on screens up to 600px wide |
+| `padding-left` | `1vw` | Space to the left of the logo. Only for `logo-left` |
+| `padding-right` | `1vw` | Space to the right of the logo. Only for `logo-right` |
+
+Height and padding are CSS lengths, such as `30px` or `2em`. Numbers without a unit are read as pixels.
 
 Example with all options:
 
@@ -95,14 +173,22 @@ filters:
   - revealjs-header
 format:
   revealjs:
-    header-logo-left: quarto.png
-    header-logo-left-url: https://quarto.org
-    header-logo-left-height: 2em
-    header-logo-left-alt: Quarto
-    header-logo-right: reveal.svg
-    header-logo-right-url: ../index.qmd
-    header-logo-right-height: 50px
-    header-logo-right-alt: RevealJS
+    logo-left:
+      path: quarto.png
+      path-dark: quarto-dark.png
+      alt: Quarto
+      height: 2em
+      url: https://quarto.org
+      padding-top: 5px
+      padding-left: 6px
+    logo-right:
+      path: reveal.svg
+      path-dark: reveal-dark.svg
+      alt: RevealJS
+      height: 50
+      url: ../index.qmd
+      padding-top: 5px
+      padding-right: 6px
 ```
 
 ## Demos
@@ -110,12 +196,17 @@ format:
 - [Presentation](tests/demo/index.qmd): both logos with links, and a summary of the options
 - [Two logos](tests/demo-no-url/index.qmd): both logos without links
 - [Left logo with link](tests/demo-left/index.qmd)
-- [Left logo](tests/demo-left-no-url/index.qmd)
+- [Left logo](tests/demo-left-no-url/index.qmd): set with only the path
 - [Right logo with link](tests/demo-right/index.qmd)
 - [Right logo](tests/demo-right-no-url/index.qmd)
 - [Two logos with height](tests/demo-height/index.qmd)
 - [Left logo with height](tests/demo-left-height/index.qmd)
+- [Two logos with padding](tests/demo-padding/index.qmd)
 - [Relative links](tests/demo-relative-link/index.qmd): both logos link to the home page
-- [Three logos](tests/demo-default/index.qmd): header logos and the default RevealJS logo
+- [Three logos](tests/demo-default/index.qmd): header logos, the default RevealJS logo and the slide number
 - [Alt text](tests/demo-alt/index.qmd)
+- [Dark slides](tests/demo-dark/index.qmd): a second image for both logos on dark slides
+- [Hide logos](tests/demo-hide/index.qmd): no logos on the title slide and on one other slide
+- [Tall logo](tests/demo-tall/index.qmd): the logo grows into the slide, above the content
 - [No logos](tests/demo-none/index.qmd): the extension adds nothing
+- [Long demo](tests/demo-long/index.qmd): both logos with links, and many types of slide content

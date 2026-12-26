@@ -9,10 +9,14 @@ subtitle: Add header logos to Quarto presentations
 
 - Logo at the top left, top right or both, on every slide
 - Optional link on each logo, to a URL or another page of the project
-- Adjustable height for each logo
+- Adjustable height and padding for each logo
 - Alt text for each logo
+- Optional second image for each logo on slides with a dark background
+- Logos can be hidden on chosen slides
+- Logos of any size, without moving the slide content
 - Logos that scale with the slides on large and small screens
 - Works together with the default RevealJS logo at the bottom
+- Works in PDF export
 
 ## Install
 
@@ -34,9 +38,11 @@ filters:
   - revealjs-header
 format:
   revealjs:
-    header-logo-left: quarto.png
-    header-logo-left-url: https://quarto.org
-    header-logo-right: reveal.svg
+    logo-left:
+      path: quarto.png
+      url: https://quarto.org
+    logo-right:
+      path: reveal.svg
 ```
 
 See [Usage](usage.qmd) for all options and examples, or open the [demo presentation](tests/demo/index.qmd).
