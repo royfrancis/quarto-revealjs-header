@@ -1,11 +1,14 @@
 ---
 title: Three logos
-subtitle: Header logos and the default RevealJS logo
+subtitle: Header logos, the default RevealJS logo and the slide number
 format:
   revealjs:
-    header-logo-left: ../quarto.png
-    header-logo-right: ../reveal.svg
+    logo-left:
+      path: ../quarto.png
+    logo-right:
+      path: ../reveal.svg
     logo: /tests/quarto.png
+    slide-number: true
 ---
 
 ## Settings
@@ -13,9 +16,12 @@ format:
 ```yaml
 format:
   revealjs:
-    header-logo-left: ../quarto.png
-    header-logo-right: ../reveal.svg
+    logo-left:
+      path: ../quarto.png
+    logo-right:
+      path: ../reveal.svg
     logo: /tests/quarto.png
+    slide-number: true
 ```
 
 {{< include ../_slides.qmd >}}

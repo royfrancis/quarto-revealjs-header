@@ -3,7 +3,8 @@ title: Right logo
 subtitle: Logo on the right without a link
 format:
   revealjs:
-    header-logo-right: ../reveal.svg
+    logo-right:
+      path: ../reveal.svg
 ---
 
 ## Settings
@@ -11,7 +12,8 @@ format:
 ```yaml
 format:
   revealjs:
-    header-logo-right: ../reveal.svg
+    logo-right:
+      path: ../reveal.svg
 ```
 
 {{< include ../_slides.qmd >}}

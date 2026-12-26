@@ -3,10 +3,12 @@ title: Relative links
 subtitle: Both logos with links to the home page
 format:
   revealjs:
-    header-logo-left: ../quarto.png
-    header-logo-left-url: ../../index.qmd
-    header-logo-right: ../reveal.svg
-    header-logo-right-url: ../../index.qmd
+    logo-left:
+      path: ../quarto.png
+      url: ../../index.qmd
+    logo-right:
+      path: ../reveal.svg
+      url: ../../index.qmd
 ---
 
 ## Settings
@@ -14,10 +16,12 @@ format:
 ```yaml
 format:
   revealjs:
-    header-logo-left: ../quarto.png
-    header-logo-left-url: ../../index.qmd
-    header-logo-right: ../reveal.svg
-    header-logo-right-url: ../../index.qmd
+    logo-left:
+      path: ../quarto.png
+      url: ../../index.qmd
+    logo-right:
+      path: ../reveal.svg
+      url: ../../index.qmd
 ```
 
 {{< include ../_slides.qmd >}}

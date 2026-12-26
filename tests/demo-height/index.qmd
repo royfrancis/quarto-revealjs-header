@@ -3,12 +3,14 @@ title: Two logos with height
 subtitle: Both logos with links and custom heights
 format:
   revealjs:
-    header-logo-left: ../quarto.png
-    header-logo-left-url: https://quarto.org
-    header-logo-left-height: 2em
-    header-logo-right: ../reveal.svg
-    header-logo-right-url: https://revealjs.com
-    header-logo-right-height: 50px
+    logo-left:
+      path: ../quarto.png
+      height: 2em
+      url: https://quarto.org
+    logo-right:
+      path: ../reveal.svg
+      height: 50
+      url: https://revealjs.com
 ---
 
 ## Settings
@@ -16,12 +18,14 @@ format:
 ```yaml
 format:
   revealjs:
-    header-logo-left: ../quarto.png
-    header-logo-left-url: https://quarto.org
-    header-logo-left-height: 2em
-    header-logo-right: ../reveal.svg
-    header-logo-right-url: https://revealjs.com
-    header-logo-right-height: 50px
+    logo-left:
+      path: ../quarto.png
+      height: 2em
+      url: https://quarto.org
+    logo-right:
+      path: ../reveal.svg
+      height: 50
+      url: https://revealjs.com
 ```
 
 {{< include ../_slides.qmd >}}

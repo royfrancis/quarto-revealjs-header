@@ -3,11 +3,13 @@ title: Alt text
 subtitle: Alt text for both logos
 format:
   revealjs:
-    header-logo-left: ../quarto.png
-    header-logo-left-alt: Quarto
-    header-logo-right: ../reveal.svg
-    header-logo-right-url: https://revealjs.com
-    header-logo-right-alt: RevealJS
+    logo-left:
+      path: ../quarto.png
+      alt: Quarto
+    logo-right:
+      path: ../reveal.svg
+      alt: RevealJS
+      url: https://revealjs.com
 ---
 
 ## Settings
@@ -15,11 +17,13 @@ format:
 ```yaml
 format:
   revealjs:
-    header-logo-left: ../quarto.png
-    header-logo-left-alt: Quarto
-    header-logo-right: ../reveal.svg
-    header-logo-right-url: https://revealjs.com
-    header-logo-right-alt: RevealJS
+    logo-left:
+      path: ../quarto.png
+      alt: Quarto
+    logo-right:
+      path: ../reveal.svg
+      alt: RevealJS
+      url: https://revealjs.com
 ```
 
 {{< include ../_slides.qmd >}}

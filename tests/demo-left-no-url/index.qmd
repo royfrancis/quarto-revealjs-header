@@ -1,9 +1,9 @@
 ---
 title: Left logo
-subtitle: Logo on the left without a link
+subtitle: Logo on the left without a link, set with only the path
 format:
   revealjs:
-    header-logo-left: ../reveal.svg
+    logo-left: ../reveal.svg
 ---
 
 ## Settings
@@ -11,7 +11,7 @@ format:
 ```yaml
 format:
   revealjs:
-    header-logo-left: ../reveal.svg
+    logo-left: ../reveal.svg
 ```
 
 {{< include ../_slides.qmd >}}

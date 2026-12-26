@@ -3,8 +3,10 @@ title: Two logos
 subtitle: Both logos without links
 format:
   revealjs:
-    header-logo-left: ../quarto.png
-    header-logo-right: ../reveal.svg
+    logo-left:
+      path: ../quarto.png
+    logo-right:
+      path: ../reveal.svg
 ---
 
 ## Settings
@@ -12,8 +14,10 @@ format:
 ```yaml
 format:
   revealjs:
-    header-logo-left: ../quarto.png
-    header-logo-right: ../reveal.svg
+    logo-left:
+      path: ../quarto.png
+    logo-right:
+      path: ../reveal.svg
 ```
 
 {{< include ../_slides.qmd >}}

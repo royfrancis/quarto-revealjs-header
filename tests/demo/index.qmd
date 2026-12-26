@@ -3,22 +3,28 @@ title: quarto-revealjs-header
 subtitle: Add header logos to Quarto presentations
 format:
   revealjs:
-    header-logo-left: ../quarto.png
-    header-logo-left-url: https://royfrancis.github.io/quarto-revealjs-header/
-    header-logo-left-alt: Quarto
-    header-logo-right: ../reveal.svg
-    header-logo-right-url: https://revealjs.com
-    header-logo-right-alt: RevealJS
+    logo-left:
+      path: ../quarto.png
+      alt: Quarto
+      url: https://royfrancis.github.io/quarto-revealjs-header/
+    logo-right:
+      path: ../reveal.svg
+      alt: RevealJS
+      url: https://revealjs.com
 ---
 
 ## Features
 
 - Logo at the top left, top right or both, on every slide
 - Optional link on each logo, to a URL or another page of the project
-- Adjustable height for each logo
+- Adjustable height and padding for each logo
 - Alt text for each logo
+- Optional second image for each logo on slides with a dark background
+- Logos can be hidden on chosen slides
+- Logos of any size, without moving the slide content
 - Logos that scale with the slides on large and small screens
 - Works together with the default RevealJS logo at the bottom
+- Works in PDF export
 
 ## Install
 
@@ -38,21 +44,29 @@ filters:
   - revealjs-header
 format:
   revealjs:
-    header-logo-left: quarto.png
-    header-logo-left-url: https://quarto.org
-    header-logo-right: reveal.svg
+    logo-left:
+      path: quarto.png
+      url: https://quarto.org
+    logo-right:
+      path: reveal.svg
 ```
 
 ## Options
+
+Set under `logo-left` and `logo-right`:
 
 ::: {style="font-size:1.6rem;"}
 
 | Option | Description |
 |---|---|
-| `header-logo-left`, `header-logo-right` | Path or URL of the logo |
-| `header-logo-left-url`, `header-logo-right-url` | Link for the logo |
-| `header-logo-left-height`, `header-logo-right-height` | Height of the logo |
-| `header-logo-left-alt`, `header-logo-right-alt` | Alt text of the logo |
+| `path` | Path or URL of the logo |
+| `path-dark` | Path or URL of the image for dark slides |
+| `alt` | Alt text of the logo |
+| `height` | Height of the logo |
+| `url` | Link for the logo |
+| `padding-top` | Space above the logo |
+| `padding-left` | Space to the left of the left logo |
+| `padding-right` | Space to the right of the right logo |
 
 :::
 
@@ -63,14 +77,22 @@ filters:
   - revealjs-header
 format:
   revealjs:
-    header-logo-left: quarto.png
-    header-logo-left-url: https://quarto.org
-    header-logo-left-height: 2em
-    header-logo-left-alt: Quarto
-    header-logo-right: reveal.svg
-    header-logo-right-url: ../index.qmd
-    header-logo-right-height: 50px
-    header-logo-right-alt: RevealJS
+    logo-left:
+      path: quarto.png
+      path-dark: quarto-dark.png
+      alt: Quarto
+      height: 2em
+      url: https://quarto.org
+      padding-top: 5px
+      padding-left: 6px
+    logo-right:
+      path: reveal.svg
+      path-dark: reveal-dark.svg
+      alt: RevealJS
+      height: 50
+      url: ../index.qmd
+      padding-top: 5px
+      padding-right: 6px
 ```
 
 {{< include ../_slides.qmd >}}
