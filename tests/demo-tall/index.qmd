@@ -1,0 +1,25 @@
+---
+title: Tall logo
+subtitle: The logo grows into the slide, above the content
+format:
+  revealjs:
+    logo-left:
+      path: ../quarto.png
+      height: 120px
+    logo-right:
+      path: ../reveal.svg
+---
+
+## Settings
+
+```yaml
+format:
+  revealjs:
+    logo-left:
+      path: ../quarto.png
+      height: 120px
+    logo-right:
+      path: ../reveal.svg
+```
+
+{{< include ../_slides.qmd >}}

@@ -1,0 +1,33 @@
+---
+title: Hide logos
+subtitle: No logos on the title slide and on chosen slides
+format:
+  revealjs:
+    title-slide-attributes:
+      data-header-logos: "false"
+    logo-left:
+      path: ../quarto.png
+    logo-right:
+      path: ../reveal.svg
+---
+
+## Settings
+
+```yaml
+format:
+  revealjs:
+    title-slide-attributes:
+      data-header-logos: "false"
+    logo-left:
+      path: ../quarto.png
+    logo-right:
+      path: ../reveal.svg
+```
+
+## Slide without logos {header-logos=false}
+
+```markdown
+## Slide without logos {header-logos=false}
+```
+
+{{< include ../_slides.qmd >}}

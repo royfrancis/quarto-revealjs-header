@@ -1,0 +1,29 @@
+---
+title: Dark slides
+subtitle: A second image for both logos on dark slides
+format:
+  revealjs:
+    logo-left:
+      path: ../quarto.png
+      path-dark: ../quarto-dark.png
+    logo-right:
+      path: ../reveal.svg
+      path-dark: ../reveal-dark.svg
+      url: https://revealjs.com
+---
+
+## Settings
+
+```yaml
+format:
+  revealjs:
+    logo-left:
+      path: ../quarto.png
+      path-dark: ../quarto-dark.png
+    logo-right:
+      path: ../reveal.svg
+      path-dark: ../reveal-dark.svg
+      url: https://revealjs.com
+```
+
+{{< include ../_slides.qmd >}}

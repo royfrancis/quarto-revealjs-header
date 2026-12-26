@@ -1,0 +1,31 @@
+---
+title: Two logos with padding
+subtitle: Both logos with custom padding
+format:
+  revealjs:
+    logo-left:
+      path: ../quarto.png
+      padding-top: 20px
+      padding-left: 40px
+    logo-right:
+      path: ../reveal.svg
+      padding-top: 0
+      padding-right: 80
+---
+
+## Settings
+
+```yaml
+format:
+  revealjs:
+    logo-left:
+      path: ../quarto.png
+      padding-top: 20px
+      padding-left: 40px
+    logo-right:
+      path: ../reveal.svg
+      padding-top: 0
+      padding-right: 80
+```
+
+{{< include ../_slides.qmd >}}

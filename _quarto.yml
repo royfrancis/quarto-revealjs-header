@@ -41,6 +41,9 @@ website:
           - href: tests/demo-left-height/index.qmd
             text: "Left logo with height"
             aria-label: "Left logo with height"
+          - href: tests/demo-padding/index.qmd
+            text: "Two logos with padding"
+            aria-label: "Two logos with padding"
           - href: tests/demo-relative-link/index.qmd
             text: "Relative links"
             aria-label: "Relative links"
@@ -50,9 +53,21 @@ website:
           - href: tests/demo-alt/index.qmd
             text: "Alt text"
             aria-label: "Alt text"
+          - href: tests/demo-dark/index.qmd
+            text: "Dark slides"
+            aria-label: "Dark slides"
+          - href: tests/demo-hide/index.qmd
+            text: "Hide logos"
+            aria-label: "Hide logos"
+          - href: tests/demo-tall/index.qmd
+            text: "Tall logo"
+            aria-label: "Tall logo"
           - href: tests/demo-none/index.qmd
             text: "No logos"
             aria-label: "No logos"
+          - href: tests/demo-long/index.qmd
+            text: "Long demo"
+            aria-label: "Long demo"
       - href: changelog.md
         text: Versions
         aria-label: Versions
