@@ -2,15 +2,13 @@
 **/*.quarto_ipynb
 /docs/
 *_files/
+_site
 /*.html
 /*.pdf
 /*.docx
 .DS_Store
 .luarc.json
 .claude/
-to-do.txt
-todo.txt
-prompt.txt
-/_extensions/kelp/
+TODO.md
 /_extensions/royfrancis/
 AGENTS.md
